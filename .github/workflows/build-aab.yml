@@ -1,3 +1,4 @@
+
 name: Build AAB
 on:
   workflow_dispatch:
@@ -17,7 +18,9 @@ jobs:
       - run: cd app && npm install --legacy-peer-deps
       - run: cd app && npm install @capacitor/cli @capacitor/core @capacitor/android --legacy-peer-deps
       - run: cd app && npm run build
-      - run: cd app && npx cap init SadiqPay com.sadiqpay.app --web-dir=dist || true
+      - run: cd app && ls -la
+      - run: cd app && rm -f capacitor.config.ts capacitor.config.js capacitor.config.json
+      - run: cd app && printf '{"appId":"com.sadiqpay.app","appName":"SadiqPay","webDir":"dist"}' > capacitor.config.json
       - run: cd app && npx cap add android || true
       - run: cd app && npx cap sync android
       - run: cd app/android && chmod +x gradlew
