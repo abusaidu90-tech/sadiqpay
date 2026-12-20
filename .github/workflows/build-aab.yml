@@ -15,9 +15,12 @@ jobs:
           java-version: 17
       - run: unzip -o "sadiq-pay-dec-20-2026-11-08-17-am.zip" -d app
       - run: cd app && npm install --legacy-peer-deps
+      - run: cd app && npm install @capacitor/cli @capacitor/core @capacitor/android --legacy-peer-deps
       - run: cd app && npm run build
+      - run: cd app && npx cap init SadiqPay com.sadiqpay.app --web-dir=dist || true
       - run: cd app && npx cap add android || true
       - run: cd app && npx cap sync android
+      - run: cd app/android && chmod +x gradlew
       - run: cd app/android && ./gradlew bundleRelease
       - uses: actions/upload-artifact@v4
         with:
