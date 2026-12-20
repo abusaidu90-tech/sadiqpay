@@ -1,0 +1,25 @@
+name: Build AAB
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: unzip -o "sadiq-pay-dec-20-2026-11-08-17-am.zip" -d app
+      - run: cd app && npm install
+      - run: cd app && npm run build
+      - run: cd app && npx cap add android || true
+      - run: cd app && npx cap sync android
+      - run: cd app/android && ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadiqpay-aab
+          path: app/android/app/build/outputs/bundle/release/app-release.aab
